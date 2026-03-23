@@ -17,7 +17,7 @@ from selenium.webdriver.common.by import By
 from src.constants.enums import Website
 from src.with_selenium.base import BASE_SELENIUM
 from src.with_selenium.helpers.helpers_functions import get_keywords
-from .store import JORA_STORE
+from .store import JORA_STORE, save_job_data
 
 BASE_DIR = pathlib.Path(__file__).parent.resolve()
 thread_local = threading.local()
@@ -98,7 +98,7 @@ def main():
             finally:
                 executor.shutdown(wait=True)
 
-        # save_job_data(all_jobs, f"{BASE_DIR}/jora_jobs_{country}")
+        save_job_data(all_jobs, f"{BASE_DIR}/jora_jobs_{country}")
         
 
 
